@@ -1,21 +1,21 @@
 # Task runner + toolchain for this repo: https://mise.com
 #
-# Platform tooling lives in its platform dir (leetcode/ owns its scripts);
-# these tasks are just entry points. Other platforms run per-problem
-# (cd <problem-dir> && python test.py) until they grow their own tooling.
+# Languages are pinned here so the repo self-provisions its toolchain
+# (mise installs anything missing on first use). System prerequisites that
+# mise cannot pin: gcc, g++, make, cmake, and docker (or podman).
 #
-#   mise run leetcode-test                              # run every leetcode suite
-#   mise run leetcode-test easy                         # ...only leetcode/easy/
-#   mise run leetcode-new medium "496. Next Greater Element I"
-#   mise run leetcode-gen-tests leetcode/medium/49_group_anagrams
-#
-# Run `mise tasks` to list them.
+# Platform tooling lives in its platform dir; these tasks are just entry
+# points. Run `mise tasks` to list them.
 
 [tools]
 python = "3.15"
+go = "1.27"
+rust = "1.100"
+zig = "0.16"
+dotnet = "10"
 
 [tasks.leetcode-test]
-description = "Run all leetcode test suites (optional path arg, leetcode/-relative)"
+description = "Run all leetcode test suites, every language (optional path arg, leetcode/-relative)"
 run = "leetcode/run_tests.sh"
 
 [tasks.leetcode-new]
@@ -23,5 +23,29 @@ description = "Scaffold a new leetcode problem: leetcode-new <difficulty> \"<num
 run = "leetcode/new_problem.sh"
 
 [tasks.leetcode-gen-tests]
-description = "LLM-generate comprehensive tests: leetcode-gen-tests <problem_dir>"
+description = "pi-agent generates tests for a leetcode problem: leetcode-gen-tests <problem_dir>"
 run = "leetcode/gen_tests.sh"
+
+[tasks.neetcode-test]
+description = "Run all neetcode test suites (optional path arg, neetcode/-relative)"
+run = "neetcode/run_tests.sh"
+
+[tasks.neetcode-gen-tests]
+description = "pi-agent generates tests for a neetcode problem: neetcode-gen-tests <problem_dir>"
+run = "neetcode/gen_tests.sh"
+
+[tasks.exercism-test]
+description = "Run all exercism exercise suites, every track (optional path arg)"
+run = "exercism/run_tests.sh"
+
+[tasks.exercism-gen-tests]
+description = "Restore an exercise's canonical test suite: exercism-gen-tests <exercise_dir>"
+run = "exercism/gen_tests.sh"
+
+[tasks.hackerrank-test]
+description = "Run all hackerrank sql solutions against the docker mysql runner (optional path arg)"
+run = "hackerrank/run_tests.sh"
+
+[tasks.hackerrank-gen-tests]
+description = "pi-agent generates setup.sql + expected.txt for a hackerrank problem"
+run = "hackerrank/gen_tests.sh"

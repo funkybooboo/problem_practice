@@ -7,7 +7,11 @@ class Test(unittest.TestCase):
 
     def test_1(self):
         result = Solution().groupAnagrams(["eat", "tea", "tan", "ate", "nat", "bat"])
-        self.assertEqual(result, [["bat"], ["nat", "tan"], ["ate", "eat", "tea"]])
+        expected = [["bat"], ["nat", "tan"], ["ate", "eat", "tea"]]
+        # The problem allows groups and members in any order: compare
+        # both sides in a canonical (sorted) form.
+        canonical = lambda groups: sorted(sorted(g) for g in groups)
+        self.assertEqual(canonical(result), canonical(expected))
 
     def test_2(self):
         result = Solution().groupAnagrams([""])

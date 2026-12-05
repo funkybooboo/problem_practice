@@ -30,9 +30,11 @@ class TestCanAttendMeetings(unittest.TestCase):
         self.assertTrue(result)
 
     def test_6(self):
+        # Back-to-back meetings (one ends exactly when the next starts)
+        # are attendable: LC 252 treats touching intervals as non-overlapping.
         intervals = [Interval(0, 10), Interval(10, 20), Interval(20, 30)]
         result = Solution().canAttendMeetings(intervals)
-        self.assertFalse(result)
+        self.assertTrue(result)
 
     def test_7(self):
         intervals = []
