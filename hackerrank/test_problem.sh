@@ -1,0 +1,73 @@
+#!/usr/bin/env bash
+# Assert one HackerRank SQL problem against the docker MySQL runner.
+#
+# Stands up (or reuses) the throwaway MySQL container, loads the problem's
+# setup.sql into a fresh scratch database, runs solution.sql, displays the
+# output, and asserts it matches expected.txt (tab-separated, one row per
+# line, no column headers -- mysql --batch --raw --skip-column-names).
+#
+# Usage:
+#   hackerrank/test_problem.sh <problem_dir>
+#
+# The problem dir must hold: setup.sql, solution.sql, expected.txt.
+
+set -u
+
+HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+
+if [ $# -ne 1 ]; then
+    echo "Usage: $0 <problem_dir>" >&2
+    exit 2
+fi
+
+PROBLEM_DIR=$1
+if [[ "$PROBLEM_DIR" != /* ]]; then
+    PROBLEM_DIR="$PWD/$PROBLEM_DIR"
+fi
+if [ ! -d "$PROBLEM_DIR" ]; then
+    echo "Error: no such directory: $PROBLEM_DIR" >&2
+    exit 2
+fi
+
+for f in setup.sql solution.sql expected.txt; do
+    if [ ! -f "$PROBLEM_DIR/$f" ]; then
+        echo "Error: $f not found in $PROBLEM_DIR" >&2
+        exit 2
+    fi
+done
+
+started="$("$HERE/mysql_container.sh" up)"
+trap '[ -n "$started" ] && "$HERE/mysql_container.sh" down' EXIT
+
+DB="t_$$"
+"$HERE/mysql_container.sh" exec -e \
+    "DROP DATABASE IF EXISTS $DB; CREATE DATABASE $DB;" >/dev/null 2>&1
+
+if ! "$HERE/mysql_container.sh" exec "$DB" < "$PROBLEM_DIR/setup.sql" >/dev/null 2>&1; then
+    echo "FAIL (setup): ${PROBLEM_DIR##*/} -- setup.sql errored" >&2
+    "$HERE/mysql_container.sh" exec "$DB" < "$PROBLEM_DIR/setup.sql" 2>&1 | tail -n 5 | sed 's/^/    /' >&2
+    exit 1
+fi
+
+actual="$("$HERE/mysql_container.sh" exec "$DB" --batch --raw --skip-column-names \
+    < "$PROBLEM_DIR/solution.sql" 2>&1)"
+expected="$(cat "$PROBLEM_DIR/expected.txt")"
+
+# Normalize: trailing whitespace/newlines and NULL markers
+actual_norm="$(printf '%s\n' "$actual" | sed -e 's/[[:space:]]*$//' | grep -v '^$' || true)"
+expected_norm="$(printf '%s\n' "$expected" | sed -e 's/[[:space:]]*$//' | grep -v '^$' || true)"
+
+"$HERE/mysql_container.sh" exec -e "DROP DATABASE IF EXISTS $DB;" >/dev/null 2>&1
+
+if [ "$actual_norm" = "$expected_norm" ]; then
+    echo "PASS: ${PROBLEM_DIR##*/}"
+    if [ -n "$actual_norm" ]; then
+        printf '%s\n' "$actual_norm" | sed 's/^/    /'
+    fi
+    exit 0
+else
+    echo "FAIL: ${PROBLEM_DIR##*/}" >&2
+    diff <(printf '%s\n' "$expected_norm") <(printf '%s\n' "$actual_norm") \
+        | sed 's/^/    /' >&2
+    exit 1
+fi

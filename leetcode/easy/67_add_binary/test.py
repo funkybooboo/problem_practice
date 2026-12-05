@@ -34,9 +34,9 @@ class TestAddBinary(unittest.TestCase):
         self.assertEqual(addBinary(a, b), "1" + "0" * 500)
 
     def test_max_length_inputs(self):
-        # 2^10000 - 1 + 2^10000 - 1 = 2^10001 - 2
+        # (2^n - 1) + (2^n - 1) = 2^(n+1) - 2 -> n ones followed by a zero
         a = "1" * 10000
-        self.assertEqual(addBinary(a, a), "1" * 10001)
+        self.assertEqual(addBinary(a, a), "1" * 10000 + "0")
 
 
 if __name__ == "__main__":
