@@ -36,5 +36,9 @@ while IFS= read -r -d '' f; do
     fi
 done < <(find "$SCOPE" -name test.py -not -path '*/.*' -print0)
 
-echo "$count suites, $failures failing"
+if [ "$failures" -eq 0 ]; then
+    echo "$count suites: all passed"
+else
+    echo "$count suites: $((count - failures)) passed, $failures FAILED"
+fi
 [ "$failures" -eq 0 ]
