@@ -1,6 +1,6 @@
 import unittest
 
-from try1.solution import Solution
+from solution import Solution
 
 
 class TestLongestIncreasingPath(unittest.TestCase):

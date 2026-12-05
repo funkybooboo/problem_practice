@@ -1,5 +1,5 @@
 import unittest
-from try2.solution import Solution
+from solution import Solution
 
 
 class TestSolution(unittest.TestCase):
