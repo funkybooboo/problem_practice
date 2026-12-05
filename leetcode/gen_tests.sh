@@ -4,8 +4,8 @@
 # comprehensive coverage: README examples, edge cases, boundaries.
 #
 # Usage:
-#   mise run gen-tests leetcode/medium/49_group_anagrams
-#   scripts/gen_tests.sh leetcode/medium/49_group_anagrams
+#   mise run leetcode-gen-tests leetcode/medium/49_group_anagrams
+#   leetcode/gen_tests.sh leetcode/medium/49_group_anagrams
 
 set -euo pipefail
 

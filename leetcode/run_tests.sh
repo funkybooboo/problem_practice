@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Run every standalone Python test suite, each inside its own problem directory.
+# Run every LeetCode Python test suite, each inside its own problem directory.
 # A suite fails if its exit code is nonzero; only failures are printed.
 #
 # Why one process per suite: every problem dir has its own solution.py / test.py
@@ -8,18 +8,24 @@
 # own dir), so we just run them all that way.
 #
 # Usage:
-#   mise run test                    # whole repo
-#   mise run test leetcode/easy      # only under one path
-#   scripts/run_tests.sh [path]
+#   mise run leetcode-test               # all of leetcode/
+#   mise run leetcode-test easy          # only leetcode/easy/
+#   leetcode/run_tests.sh [path]         # path may be cwd-relative or
+#                                        # leetcode/-relative
 
 set -u
 
-REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
-SCOPE="${1:-$REPO_ROOT}"
+PLATFORM_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+SCOPE="${1:-$PLATFORM_DIR}"
 
 if [ ! -d "$SCOPE" ]; then
-    echo "Error: no such directory: $SCOPE" >&2
-    exit 2
+    # allow paths relative to the platform dir (mise runs tasks from repo root)
+    if [ -d "$PLATFORM_DIR/$SCOPE" ]; then
+        SCOPE="$PLATFORM_DIR/$SCOPE"
+    else
+        echo "Error: no such directory: $SCOPE" >&2
+        exit 2
+    fi
 fi
 SCOPE="$(cd "$SCOPE" && pwd)"
 

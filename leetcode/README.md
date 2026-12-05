@@ -17,8 +17,14 @@ One directory per problem, grouped by difficulty: `easy/`, `medium/`, `hard/`.
 - No build tooling for Python problems: solutions are stdlib-only and tests
   run standalone (`python test.py`).
 
+Tooling lives here, next to the problems it serves:
+
+- `new_problem.sh` -- scaffold a new problem directory
+- `gen_tests.sh` -- LLM-generate comprehensive tests for a problem
+- `run_tests.sh` -- run every leetcode test suite
+
 Scaffold a new problem from the repo root:
 
 ```
-mise run new medium "496. Next Greater Element I"
+mise run leetcode-new medium "496. Next Greater Element I"
 ```

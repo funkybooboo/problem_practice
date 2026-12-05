@@ -1,23 +1,27 @@
 # Task runner + toolchain for this repo: https://mise.com
 #
-#   mise run test                          # run every Python test suite
-#   mise run test leetcode/easy            # ...only under one path
-#   mise run new medium "496. Next Greater Element I"
-#   mise run gen-tests leetcode/medium/49_group_anagrams
+# Platform tooling lives in its platform dir (leetcode/ owns its scripts);
+# these tasks are just entry points. Other platforms run per-problem
+# (cd <problem-dir> && python test.py) until they grow their own tooling.
+#
+#   mise run leetcode-test                              # run every leetcode suite
+#   mise run leetcode-test easy                         # ...only leetcode/easy/
+#   mise run leetcode-new medium "496. Next Greater Element I"
+#   mise run leetcode-gen-tests leetcode/medium/49_group_anagrams
 #
 # Run `mise tasks` to list them.
 
 [tools]
 python = "3.15"
 
-[tasks.test]
-description = "Run all standalone Python test suites (optional path arg)"
-run = "scripts/run_tests.sh"
+[tasks.leetcode-test]
+description = "Run all leetcode test suites (optional path arg, leetcode/-relative)"
+run = "leetcode/run_tests.sh"
 
-[tasks.new]
-description = "Scaffold a new LeetCode problem: new <difficulty> \"<num>. <Name>\""
-run = "scripts/new_problem.sh"
+[tasks.leetcode-new]
+description = "Scaffold a new leetcode problem: leetcode-new <difficulty> \"<num>. <Name>\""
+run = "leetcode/new_problem.sh"
 
-[tasks.gen-tests]
-description = "LLM-generate comprehensive tests: gen-tests <problem_dir>"
-run = "scripts/gen_tests.sh"
+[tasks.leetcode-gen-tests]
+description = "LLM-generate comprehensive tests: leetcode-gen-tests <problem_dir>"
+run = "leetcode/gen_tests.sh"

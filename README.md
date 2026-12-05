@@ -15,14 +15,17 @@ in a different language, and keeping every attempt with its tests.
 .
 |-- README.md        this file
 |-- LICENSE          GPL-3.0
-|-- mise.toml        pinned tools + task runner (mise run test | new | gen-tests)
-|-- scripts/         helper scripts the mise tasks wrap
+|-- mise.toml        pinned python + task entry points (wraps platform scripts)
 |-- leetcode/        LeetCode problems by difficulty (the bulk of the repo)
 |-- neetcode/        neetcode.io curriculum practice (same unit shape)
 |-- exercism/        Exercism track exercises (C, C++, Rust, Zig)
 |-- hackerrank/      HackerRank SQL problems by official skill category
 `-- gymnasium/       Gymnasium (RL) environment practice
 ```
+
+Each platform owns its tooling: leetcode's scripts live in `leetcode/`
+and are reachable as mise tasks. Other platforms run per-problem
+(`cd <problem-dir> && python test.py`) until they grow their own scripts.
 
 ## The problem unit
 
@@ -60,14 +63,16 @@ Everything is driven by [mise](https://mise.com) (see `mise.toml`, which
 pins Python 3.15):
 
 ```
-mise run test                           # run every Python test suite
-mise run test leetcode/easy             # ...only under one path
-mise run new medium "496. Next Greater Element I"   # scaffold a problem
-mise run gen-tests leetcode/medium/49_group_anagrams # LLM-generate tests
+mise run leetcode-test                                    # run every leetcode suite
+mise run leetcode-test easy                                # ...only leetcode/easy/
+mise run leetcode-new medium "496. Next Greater Element I"  # scaffold a problem
+mise run leetcode-gen-tests leetcode/medium/49_group_anagrams  # LLM-generate tests
 ```
 
 Each suite runs in its own process inside its own directory, so identical
 module names (`solution`, `test`) across hundreds of dirs never collide.
+Problems on platforms without tooling run standalone:
+`cd <problem-dir> && python test.py`.
 
 Non-Python problems run with their native toolchain from their own
 directory:
@@ -83,11 +88,11 @@ directory:
 ## Adding a new problem
 
 ```
-mise run new medium "496. Next Greater Element I"
+mise run leetcode-new medium "496. Next Greater Element I"
 # paste the statement into leetcode/medium/496_next_greater_element_i/README.md
 # solve in solution.py, then:
-mise run gen-tests leetcode/medium/496_next_greater_element_i
-mise run test leetcode/medium/496_next_greater_element_i
+mise run leetcode-gen-tests leetcode/medium/496_next_greater_element_i
+mise run leetcode-test leetcode/medium/496_next_greater_element_i
 ```
 
 Solved it again later, in another language? Move the existing code into a

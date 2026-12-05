@@ -2,8 +2,8 @@
 # Scaffold a new LeetCode problem directory (README + solution + test stubs).
 #
 # Usage:
-#   mise run new medium "496. Next Greater Element I"
-#   scripts/new_problem.sh medium "496. Next Greater Element I"
+#   mise run leetcode-new medium "496. Next Greater Element I"
+#   leetcode/new_problem.sh medium "496. Next Greater Element I"
 #
 # Can be run from anywhere inside the repo; the directory is always created
 # under leetcode/<difficulty>/.
@@ -24,7 +24,7 @@ case "$DIFFICULTY" in
     *) echo "Error: difficulty must be easy, medium, or hard (got '$DIFFICULTY')" >&2; exit 1 ;;
 esac
 
-REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+PLATFORM_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 
 # Extract problem number and name
 PROBLEM_NUMBER=$(echo "$PROBLEM_FULL" | grep -oP '^\d+')
@@ -33,7 +33,7 @@ PROBLEM_NAME=$(echo "$PROBLEM_FULL" | sed -E 's/^[0-9]+\.\s*//')
 # Convert problem name to folder format (lowercase, underscores)
 FOLDER_NAME=$(echo "${PROBLEM_NUMBER}_${PROBLEM_NAME}" | tr '[:upper:]' '[:lower:]' | sed 's/[^a-z0-9]/_/g' | sed 's/__*/_/g' | sed 's/_$//')
 
-DIR_PATH="$REPO_ROOT/leetcode/$DIFFICULTY/$FOLDER_NAME"
+DIR_PATH="$PLATFORM_DIR/$DIFFICULTY/$FOLDER_NAME"
 
 if [ -d "$DIR_PATH" ]; then
     echo "Error: Directory $DIR_PATH already exists" >&2
