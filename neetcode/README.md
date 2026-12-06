@@ -7,7 +7,8 @@ Practice for the [neetcode.io](https://neetcode.io) curriculum.
   singly linked list, BST, deque)
 
 Each directory holds `problem.md` (the statement as served by neetcode.io),
-one or more `solution*.py` attempts, and `test.py` where tests were written.
+`solution.py` for a single attempt (`solution1.py`, `solution2.py`, ...
+when there are several), and `test.py`.
 
 Tooling lives here:
 

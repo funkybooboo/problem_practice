@@ -1,6 +1,8 @@
 # LeetCode
 
-One directory per problem, grouped by difficulty: `easy/`, `medium/`, `hard/`.
+One directory per problem, grouped by difficulty (each has its own
+README): [`easy/`](easy/README.md) (85), [`medium/`](medium/README.md) (126),
+[`hard/`](hard/README.md) (22).
 
 - Naming: `<problem-number>_<snake_case_name>` (e.g. `11_container_with_most_water`).
 - Premium problems (paywalled on leetcode.com, practiced via the NeetCode 150

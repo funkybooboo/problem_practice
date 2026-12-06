@@ -1,0 +1,16 @@
+# LeetCode - Hard
+
+Hard-difficulty problems from [leetcode.com](https://leetcode.com), 22 of
+them, one directory per problem.
+
+Each directory here is the standard unit described in
+[../README.md](../README.md): `problem.md` (statement), `solution.py`,
+`test.py`, plus optional `main.py` harness and per-language attempt
+directories. `premium_<n>_*` directories are LeetCode-paywalled problems
+practiced via the NeetCode 150 list.
+
+Run just the hard suites:
+
+```
+mise run leetcode-test hard
+```

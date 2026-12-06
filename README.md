@@ -27,6 +27,13 @@ Each platform owns its tooling: leetcode's scripts live in `leetcode/`
 and are reachable as mise tasks. Other platforms run per-problem
 (`cd <problem-dir> && python test.py`) until they grow their own scripts.
 
+**Every directory level carries a README** explaining what it is -- what
+the platform is, what the section is, where the problems come from --
+so the repo can be navigated top-down by anyone. Problem directories
+carry `problem.md` (the statement) instead. The one exception:
+`exercism/`, whose file layout is owned by the exercism CLI (its
+statements are `README.md`, re-created by `exercism download`).
+
 ## The problem unit
 
 Every Python problem is one directory, runnable in isolation with nothing
