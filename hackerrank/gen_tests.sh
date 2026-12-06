@@ -2,9 +2,10 @@
 # Author fixtures for a new HackerRank SQL problem, then verify them
 # against the docker MySQL runner.
 #
-# Writes setup.sql (schema + sample data) and expected.txt from the
-# statement (problem.md, including any linked table images), then the
-# problem runs for real: the docker MySQL container stands up,
+# An AI coding assistant (pi) reads the statement (problem.md, including
+# any linked table images) and solution.sql, then writes setup.sql
+# (schema + sample data) and expected.txt. The problem then runs for
+# real: the docker MySQL container stands up,
 # loads setup.sql, executes solution.sql, displays the output, and asserts
 # it matches expected.txt. On mismatch the diff is displayed -- reconcile
 # it (fix setup.sql or expected.txt) and re-run.

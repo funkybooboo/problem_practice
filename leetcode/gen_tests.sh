@@ -1,8 +1,10 @@
 #!/usr/bin/env bash
 # Regenerate the test suite for a leetcode problem.
 #
-# Reads the problem statement and the current solution, then rewrites
-# test.py to cover the statement's examples, edge cases, and boundaries.
+# An AI coding assistant (pi) reads the problem statement and the current
+# solution, then rewrites test.py covering the statement's examples, edge
+# cases, and boundaries. Review the generated suite and run it before
+# keeping it.
 #
 # Usage:
 #   mise run leetcode-gen-tests leetcode/medium/49_group_anagrams

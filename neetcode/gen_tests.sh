@@ -1,9 +1,10 @@
 #!/usr/bin/env bash
 # Regenerate the test suite for a neetcode problem.
 #
-# Reads the statement and every solutionN.py in the directory, then
-# writes test.py covering the examples, edge cases, and -- when there
-# are multiple solution attempts -- exercises all of them.
+# An AI coding assistant (pi) reads the statement and every solutionN.py
+# in the directory, then writes test.py covering the examples, edge
+# cases, and -- when there are multiple solution attempts -- exercising
+# all of them. Review the generated suite and run it before keeping it.
 #
 # Usage:
 #   mise run neetcode-gen-tests neetcode/easy/two_sum

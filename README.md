@@ -118,6 +118,10 @@ a language directory and start fresh (`python-1/`, `python-2/`, ...).
 - Solutions are stdlib-only -- the algorithm is the point, not the
   imports. `gymnasium/` is the only directory with dependencies.
 - A solution without tests is unfinished.
+- Tests are the one place I lean on AI: each suite is generated from the
+  problem statement and my solution, then reviewed and run. Everything
+  else in the repo -- the solutions, the statements, the tooling -- I
+  wrote by hand.
 - History preserves everything, including earlier attempts: the
   numbered language directories are the record of how the thinking
   evolved.
