@@ -1,0 +1,4 @@
+1	New York	USA	New York	8400000
+2	Los Angeles	USA	California	3900000
+3	Chicago	USA	Illinois	2700000
+1661	Arlington	USA	Texas	380000

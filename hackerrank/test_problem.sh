@@ -6,6 +6,9 @@
 # output, and asserts it matches expected.txt (tab-separated, one row per
 # line, no column headers -- mysql --batch --raw --skip-column-names).
 #
+# The scratch database is named after the problem and dropped at the START
+# of each run, so no cleanup pass is needed afterwards.
+#
 # Usage:
 #   hackerrank/test_problem.sh <problem_dir>
 #
@@ -39,13 +42,18 @@ done
 started="$("$HERE/mysql_container.sh" up)"
 trap '[ -n "$started" ] && "$HERE/mysql_container.sh" down' EXIT
 
-DB="t_$$"
-"$HERE/mysql_container.sh" exec -e \
-    "DROP DATABASE IF EXISTS $DB; CREATE DATABASE $DB;" >/dev/null 2>&1
+DB="t_$(basename "$PROBLEM_DIR" | tr -c 'a-zA-Z0-9' '_')"
 
-if ! "$HERE/mysql_container.sh" exec "$DB" < "$PROBLEM_DIR/setup.sql" >/dev/null 2>&1; then
+# One exec for the whole setup: drop, create, and seed. The scratch
+# database name is per-problem, so the DROP doubles as cleanup of the
+# previous run -- nothing to tear down afterwards.
+if ! { echo "DROP DATABASE IF EXISTS $DB; CREATE DATABASE $DB; USE $DB;"
+       cat "$PROBLEM_DIR/setup.sql"; } \
+       | "$HERE/mysql_container.sh" exec >/dev/null 2>&1; then
     echo "FAIL (setup): ${PROBLEM_DIR##*/} -- setup.sql errored" >&2
-    "$HERE/mysql_container.sh" exec "$DB" < "$PROBLEM_DIR/setup.sql" 2>&1 | tail -n 5 | sed 's/^/    /' >&2
+    { echo "DROP DATABASE IF EXISTS $DB; CREATE DATABASE $DB; USE $DB;"
+      cat "$PROBLEM_DIR/setup.sql"; } \
+      | "$HERE/mysql_container.sh" exec 2>&1 | tail -n 5 | sed 's/^/    /' >&2
     exit 1
 fi
 
@@ -53,11 +61,9 @@ actual="$("$HERE/mysql_container.sh" exec "$DB" --batch --raw --skip-column-name
     < "$PROBLEM_DIR/solution.sql" 2>&1)"
 expected="$(cat "$PROBLEM_DIR/expected.txt")"
 
-# Normalize: trailing whitespace/newlines and NULL markers
+# Normalize: trailing whitespace and blank lines
 actual_norm="$(printf '%s\n' "$actual" | sed -e 's/[[:space:]]*$//' | grep -v '^$' || true)"
 expected_norm="$(printf '%s\n' "$expected" | sed -e 's/[[:space:]]*$//' | grep -v '^$' || true)"
-
-"$HERE/mysql_container.sh" exec -e "DROP DATABASE IF EXISTS $DB;" >/dev/null 2>&1
 
 if [ "$actual_norm" = "$expected_norm" ]; then
     echo "PASS: ${PROBLEM_DIR##*/}"

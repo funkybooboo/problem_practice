@@ -1,0 +1,2 @@
+4	Kyoto	JPN	Kyoto	1500000
+5	Osaka	JPN	Osaka	2600000

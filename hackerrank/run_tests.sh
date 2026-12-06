@@ -24,6 +24,10 @@ if [ ! -d "$SCOPE" ]; then
 fi
 SCOPE="$(cd "$SCOPE" && pwd)"
 
+# One container for the whole run; teardown only if this script started it.
+started="$PLATFORM_DIR/mysql_container.sh up"
+trap '[ -n "$started" ] && "$PLATFORM_DIR/mysql_container.sh" down' EXIT
+
 count=0
 failures=0
 unfixtured=0
@@ -37,9 +41,12 @@ while IFS= read -r -d '' f; do
         continue
     fi
     count=$((count + 1))
-    if ! "$PLATFORM_DIR/test_problem.sh" "$dir" >/dev/null 2>&1; then
+    out="$("$PLATFORM_DIR/test_problem.sh" "$dir" 2>&1)"
+    if [ $? -eq 0 ]; then
+        :
+    else
         echo "FAIL: ${dir#"$SCOPE"/}" >&2
-        "$PLATFORM_DIR/test_problem.sh" "$dir" 2>&1 | tail -n +2 | sed 's/^/    /' >&2
+        printf '%s\n' "$out" | tail -n 25 | sed 's/^/    /' >&2
         failures=$((failures + 1))
     fi
 done < <(find "$SCOPE" -name solution.sql -not -path '*/.*' -print0 | sort -z)
