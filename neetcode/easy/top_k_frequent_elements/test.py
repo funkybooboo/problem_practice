@@ -1,6 +1,6 @@
 import unittest
 
-from solution1 import Solution
+from solution import Solution
 
 
 class TestTopKFrequent(unittest.TestCase):
