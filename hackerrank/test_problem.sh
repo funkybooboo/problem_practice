@@ -61,9 +61,22 @@ actual="$("$HERE/mysql_container.sh" exec "$DB" --batch --raw --skip-column-name
     < "$PROBLEM_DIR/solution.sql" 2>&1)"
 expected="$(cat "$PROBLEM_DIR/expected.txt")"
 
+# A first line of "# unordered" (for solutions with no ORDER BY, whose
+# row order MySQL does not guarantee) compares rows as a sorted multiset.
+unordered=0
+if [ "$(printf '%s\n' "$expected" | head -n 1)" = "# unordered" ]; then
+    unordered=1
+    expected="$(printf '%s\n' "$expected" | tail -n +2)"
+fi
+
 # Normalize: trailing whitespace and blank lines
 actual_norm="$(printf '%s\n' "$actual" | sed -e 's/[[:space:]]*$//' | grep -v '^$' || true)"
 expected_norm="$(printf '%s\n' "$expected" | sed -e 's/[[:space:]]*$//' | grep -v '^$' || true)"
+
+if [ "$unordered" -eq 1 ]; then
+    actual_norm="$(printf '%s\n' "$actual_norm" | sort)"
+    expected_norm="$(printf '%s\n' "$expected_norm" | sort)"
+fi
 
 if [ "$actual_norm" = "$expected_norm" ]; then
     echo "PASS: ${PROBLEM_DIR##*/}"

@@ -1,0 +1,6 @@
+# unordered
+Asia	2050000
+Europe	319000
+North America	3845000
+South America	9150000
+Africa	6950000

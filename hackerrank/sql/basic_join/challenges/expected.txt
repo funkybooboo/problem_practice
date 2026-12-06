@@ -1,0 +1,3 @@
+21283	Angela	6
+88255	Patrick	5
+96196	Lisa	1
