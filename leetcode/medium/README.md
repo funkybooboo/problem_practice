@@ -1,8 +1,8 @@
 # LeetCode - Medium
 
 Medium-difficulty problems from [leetcode.com](https://leetcode.com),
-126 of them, one directory per problem. The largest difficulty group in
-this repo -- most deliberate practice happened here.
+126 of them, one directory per problem -- the largest difficulty group in
+this repo.
 
 Each directory here is the standard unit described in
 [../README.md](../README.md): `problem.md` (statement), `solution.py`,

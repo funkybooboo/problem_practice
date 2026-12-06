@@ -21,12 +21,12 @@ Each problem directory holds:
 
 Tooling in this directory:
 
-- `run_tests.sh` -- run every problem against the docker MySQL runner:
-  an ephemeral, stateless `mysql:8.0` container (requires docker, or
-  podman's docker-compatible CLI) is stood up once per run; each problem
-  then streams `DROP/CREATE/USE + setup.sql + solution.sql` through a
-  single `mysql` invocation, displays the output, and asserts it matches
-  `expected.txt`. The whole 58-problem suite runs in under a minute.
+- `run_tests.sh` -- run every problem against the docker MySQL runner.
+  An ephemeral, stateless `mysql:8.0` container (docker, or podman's
+  docker-compatible CLI) is stood up once per run; each problem then
+  runs through a single `mysql` invocation that drops/creates the
+  scratch database, loads `setup.sql`, executes `solution.sql`, and
+  asserts the output against `expected.txt`. All 58 in under a minute.
 - `test_problem.sh` -- the same for a single problem (manages its own
   container when invoked standalone)
 - `gen_tests.sh` -- fixtures for a NEW problem: pi-agent authors
