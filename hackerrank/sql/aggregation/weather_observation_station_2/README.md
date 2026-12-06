@@ -3,9 +3,9 @@
       Station 2
   Query the following two values from the STATION table:
 
-      1. The sum of all values in LAT_N rounded to a scale of    decimal places.
+      1. The sum of all values in LAT_N rounded to a scale of 2 decimal places.
 
-      2. The sum of all values in LONG_W rounded to a scale of     decimal places.
+      2. The sum of all values in LONG_W rounded to a scale of 2 decimal places.
 
   Input Format
 
@@ -20,5 +20,5 @@
 
       lat lon
 
-  where         is the sum of all values in LAT_N and   is the sum of all values in LONG_W. Both results
-  must be rounded to a scale of       decimal places.
+  where a is the sum of all values in LAT_N and b is the sum of all values in LONG_W. Both results
+  must be rounded to a scale of 2 decimal places.

@@ -2,7 +2,7 @@
 
       Station 16
   Query the smallest Northern Latitude (LAT_N) from STATION that is greater than   . Round your
-  answer to   decimal places.
+  answer to 4 decimal places.
 
   Input Format
 

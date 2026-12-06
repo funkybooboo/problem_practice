@@ -19,8 +19,8 @@
 ![table](table-1.png)
        Wands_Property: The code is the code of the wand, age is the age of the wand, and is_evil denotes
        whether the wand is good for the dark arts. If the value of is_evil is 0, it means that the wand is not
-       evil. The mapping between code and age is one-one, meaning that if there are two pairs,
-                      and                 , then                 and               .
+       evil. The mapping between code and age is one-one, meaning that if there are two pairs, (code_1, age_1) and
+                  and (code_2, age_2), then code_1 != code_2 and age_1 != age_2.
 
 ![table](table-2.png)
   Sample Input

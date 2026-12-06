@@ -60,7 +60,7 @@
 
   Explanation
 
-  The contest        is used in the college     . In this college   , challenges   and   are
+  The contest 66406 is used in the college 11219. In this college 11219, challenges 18765 and 47127 are
   asked, so from the view and submission stats:
 
         Sum of total submissions
@@ -71,4 +71,4 @@
 
         Sum of total unique views
 
-  Similarly, we can find the sums for contests       and        .
+  Similarly, we can find the sums for contests 66556 and 94828.

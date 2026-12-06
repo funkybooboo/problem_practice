@@ -54,10 +54,10 @@
 
   For Sample Case 0, we can get the following details:
 
-  Students       and        both created challenges, but the maximum number of challenges created is
+  Students 5077 and 62743 both created 4 challenges, but the maximum number of challenges created is
     so these students are excluded from the result.
 
   For Sample Case 1, we can get the following details:
 
-  Students         and        both created challenges. Because   is the maximum number of challenges
+  Students 12299 and 34856 both created 6 challenges. Because 6 is the maximum number of challenges
   created, these students are included in the result.
