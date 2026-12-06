@@ -56,23 +56,54 @@ Conventions:
   Rust, Go, or C#. Each language keeps its native build shape (`Makefile`,
   `Cargo.toml`, `go.mod`, `.csproj`).
 - No third-party dependencies anywhere except `gymnasium/`.
+- Problem statements are plain markdown (schema/sample tables may be
+  linked images); no binary documents in the repo.
 
 ## Running
 
-Everything is driven by [mise](https://mise.com) (see `mise.toml`, which
-pins Python 3.15):
+[mise](https://mise.com) is the task runner and toolchain manager: `mise.toml`
+pins every language this repo needs (python, go, rust, zig, dotnet) and
+mise installs anything missing on first use. System prerequisites that mise
+cannot pin: `gcc`, `g++`, `make`, `cmake`, and `docker` (or podman's
+docker-compatible CLI, for the hackerrank runner).
+
+Every platform owns its scripts and tests; mise tasks are the entry
+points. `mise tasks` lists them all.
 
 ```
-mise run leetcode-test                                    # run every leetcode suite
+mise run leetcode-test                                    # every leetcode suite, every language
 mise run leetcode-test easy                                # ...only leetcode/easy/
 mise run leetcode-new medium "496. Next Greater Element I"  # scaffold a problem
-mise run leetcode-gen-tests leetcode/medium/49_group_anagrams  # LLM-generate tests
+mise run leetcode-gen-tests leetcode/medium/49_group_anagrams  # pi-agent writes tests
+
+mise run neetcode-test                                     # every neetcode suite
+mise run neetcode-gen-tests neetcode/easy/two_sum
+
+mise run exercism-test                                      # every exercism suite, every track
+mise run exercism-gen-tests exercism/c/acronym              # restore canonical tests
+
+mise run hackerrank-test                                    # every sql problem vs docker mysql
+mise run hackerrank-gen-tests hackerrank/sql/aggregation/foo  # pi-agent authors fixtures
 ```
 
-Each suite runs in its own process inside its own directory, so identical
-module names (`solution`, `test`) across hundreds of dirs never collide.
-Problems on platforms without tooling run standalone:
-`cd <problem-dir> && python test.py`.
+What the test runs do, per platform:
+
+- leetcode: python `test.py` suites, c `make test && ./test`, C++ CMake
+  `UnitTestRunner` (gtest via FetchContent: first configure needs network),
+  rust `cargo test`, go `go test`, C# `dotnet test` -- each suite in its
+  own process in its own directory, so identical module names across
+  hundreds of dirs never collide.
+- neetcode: python suites (same shape as leetcode).
+- exercism: the platform's own harnesses (`make test`, cmake+Catch2,
+  `cargo test`, `zig test`).
+- hackerrank: every `solution.sql` runs against an ephemeral, stateless
+  docker `mysql:8.0` container, loaded with the problem's `setup.sql`
+  fixture; output is displayed and asserted against `expected.txt`.
+- gymnasium: no tests (per design), just runnable environment scripts.
+
+Non-test execution runs with the native toolchain from a problem
+directory: C/C++ `make` / cmake, rust `cargo run`, go `go run`, C#
+`dotnet run`, exercism per its harness.
 
 Non-Python problems run with their native toolchain from their own
 directory:

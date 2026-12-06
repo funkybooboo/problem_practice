@@ -20,8 +20,9 @@ One directory per problem, grouped by difficulty: `easy/`, `medium/`, `hard/`.
 Tooling lives here, next to the problems it serves:
 
 - `new_problem.sh` -- scaffold a new problem directory
-- `gen_tests.sh` -- LLM-generate comprehensive tests for a problem
-- `run_tests.sh` -- run every leetcode test suite
+- `gen_tests.sh` -- pi-agent generates a comprehensive unittest suite
+- `run_tests.sh` -- run every leetcode test suite, every language
+  (python, c, cpp, rust, go, csharp)
 
 Scaffold a new problem from the repo root:
 
