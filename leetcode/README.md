@@ -6,7 +6,7 @@ One directory per problem, grouped by difficulty: `easy/`, `medium/`, `hard/`.
 - Premium problems (paywalled on leetcode.com, practiced via the NeetCode 150
   list) are named `premium_<n>_<name>`, `<n>` in the order I did them. They sit
   under the difficulty NeetCode assigns them.
-- The standard unit is described in the root README: `README.md` (statement)
+- The standard unit is described in the root README: `problem.md` (statement)
   + `solution.py` + `test.py` (+ optional `main.py` CLI harness), flat at the
   problem level for a single attempt.
 - Multiple attempts: one directory per language (`python/`, `c/`, `cpp/`,

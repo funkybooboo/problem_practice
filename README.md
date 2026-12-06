@@ -34,7 +34,7 @@ but the standard library:
 
 ```
 leetcode/medium/49_group_anagrams/
-|-- README.md     the problem statement (and my notes, when I have any)
+|-- problem.md    the problem statement (and my notes, when I have any)
 |-- solution.py   the solution
 |-- test.py       unittest suite -- runs standalone: python test.py
 `-- main.py       optional CLI harness for manual runs (some problems only)
@@ -120,7 +120,7 @@ directory:
 
 ```
 mise run leetcode-new medium "496. Next Greater Element I"
-# paste the statement into leetcode/medium/496_next_greater_element_i/README.md
+# paste the statement into leetcode/medium/496_next_greater_element_i/problem.md
 # solve in solution.py, then:
 mise run leetcode-gen-tests leetcode/medium/496_next_greater_element_i
 mise run leetcode-test leetcode/medium/496_next_greater_element_i

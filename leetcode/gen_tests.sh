@@ -2,7 +2,7 @@
 # Generate a comprehensive test suite for a leetcode problem using pi-agent.
 #
 # pi reads the problem statement and the current solution, then rewrites
-# test.py with coverage of the README's examples, edge cases, boundaries,
+# test.py with coverage of the problem.md.s examples, edge cases, boundaries,
 # and domain-specific cases.
 #
 # Usage:
@@ -26,18 +26,18 @@ if [ ! -d "$PROBLEM_DIR" ]; then
     exit 1
 fi
 
-README="$PROBLEM_DIR/README.md"
+STATEMENT="$PROBLEM_DIR/problem.md"
 SOLUTION="$PROBLEM_DIR/solution.py"
 TEST="$PROBLEM_DIR/test.py"
 
-for f in "$README" "$SOLUTION"; do
+for f in "$STATEMENT" "$SOLUTION"; do
     if [ ! -f "$f" ]; then
         echo "Error: $(basename "$f") not found in $PROBLEM_DIR" >&2
         exit 1
     fi
 done
 
-PROMPT="Read README.md and solution.py. Edit test.py (create it if missing) to replace it with comprehensive unittest tests covering: examples from README, edge cases (empty/single/min/max values), boundaries, and domain-specific cases. Use descriptive test names and add comments for complex cases. Keep unittest structure (a TestSolution class, setUp if needed). Do not modify solution.py."
+PROMPT="Read problem.md and solution.py. Edit test.py (create it if missing) to replace it with comprehensive unittest tests covering: examples from problem.md, edge cases (empty/single/min/max values), boundaries, and domain-specific cases. Use descriptive test names and add comments for complex cases. Keep unittest structure (a TestSolution class, setUp if needed). Do not modify solution.py."
 
 cd "$PROBLEM_DIR"
-pi -p -- "$PROMPT" @README.md @solution.py
+pi -p -- "$PROMPT" @problem.md @solution.py

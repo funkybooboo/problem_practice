@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Scaffold a new LeetCode problem directory (README + solution + test stubs).
+# Scaffold a new LeetCode problem directory (problem + solution + test stubs).
 #
 # Usage:
 #   mise run leetcode-new medium "496. Next Greater Element I"
@@ -43,7 +43,7 @@ fi
 echo "Creating problem directory: leetcode/$DIFFICULTY/$FOLDER_NAME"
 mkdir -p "$DIR_PATH"
 
-cat > "$DIR_PATH/README.md" << 'EOF'
+cat > "$DIR_PATH/problem.md" << 'EOF'
 # Problem Description
 
 Add problem description here.
@@ -77,6 +77,6 @@ if __name__ == "__main__":
 EOF
 
 echo "Successfully created in $DIR_PATH:"
-echo "  - README.md (problem statement)"
+echo "  - problem.md (problem statement)"
 echo "  - solution.py"
 echo "  - test.py"

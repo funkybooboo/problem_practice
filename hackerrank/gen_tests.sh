@@ -2,7 +2,7 @@
 # Generate fixtures for a HackerRank SQL problem using pi-agent, then
 # verify them against the docker MySQL runner.
 #
-# pi reads the statement (README.md, including any linked table images)
+# pi reads the statement (problem.md, including any linked table images)
 # and solution.sql, then authors:
 #   setup.sql     CREATE TABLE + INSERT statements with the statement's
 #                 sample data (or a small realistic dataset when the
@@ -41,8 +41,8 @@ if [ ! -f "$PROBLEM_DIR/solution.sql" ]; then
     echo "Error: solution.sql not found in $PROBLEM_DIR" >&2
     exit 1
 fi
-if [ ! -f "$PROBLEM_DIR/README.md" ]; then
-    echo "Error: README.md (the statement) not found in $PROBLEM_DIR" >&2
+if [ ! -f "$PROBLEM_DIR/problem.md" ]; then
+    echo "Error: problem.md (the statement) not found in $PROBLEM_DIR" >&2
     exit 1
 fi
 if [ -f "$PROBLEM_DIR/setup.sql" ] || [ -f "$PROBLEM_DIR/expected.txt" ]; then
@@ -51,7 +51,7 @@ if [ -f "$PROBLEM_DIR/setup.sql" ] || [ -f "$PROBLEM_DIR/expected.txt" ]; then
     exit 1
 fi
 
-PROMPT="Read README.md (the problem statement; any linked table-*.png images contain schema/sample tables) and solution.sql. Write two files:
+PROMPT="Read problem.md (the problem statement; any linked table-*.png images contain schema/sample tables) and solution.sql. Write two files:
 
 1. setup.sql -- CREATE TABLE statements matching the statement's schema, then INSERT statements with the statement's SAMPLE data. If the statement has no sample data, invent a small realistic dataset that exercises the solution's logic. Table names must match the casing used in solution.sql (MySQL on Linux is case-sensitive). Use DECIMAL for lat/long style values.
 
@@ -60,7 +60,7 @@ PROMPT="Read README.md (the problem statement; any linked table-*.png images con
 Write both files into the current directory. ASCII only."
 
 cd "$PROBLEM_DIR"
-pi -p -- "$PROMPT" @README.md @solution.sql
+pi -p -- "$PROMPT" @problem.md @solution.sql
 
 echo "Fixtures written; verifying against the docker MySQL runner..."
 exec "$HERE/test_problem.sh" "$PROBLEM_DIR"

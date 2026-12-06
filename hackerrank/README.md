@@ -8,7 +8,7 @@ SQL problems from the HackerRank SQL skill certification tracks.
 
 Each problem directory holds:
 
-- `README.md` -- the statement, as plain markdown. Schema/sample tables are
+- `problem.md` -- the statement, as plain markdown. Schema/sample tables are
   linked images (`table-N.png`). No binary documents in this repo.
 - `solution.sql` -- the solution
 - `setup.sql` -- test fixture: `CREATE TABLE` + `INSERT` statements with the
