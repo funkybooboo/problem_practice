@@ -13,7 +13,7 @@ when there are several), and `test.py`.
 Tooling lives here:
 
 - `run_tests.sh` -- run every neetcode test suite
-- `gen_tests.sh` -- pi-agent generates tests from the statement, covering
+- `gen_tests.sh` -- regenerate tests covering
   every `solution*.py` attempt in the directory
 
 Many of these problems also exist under `leetcode/` -- that is deliberate:

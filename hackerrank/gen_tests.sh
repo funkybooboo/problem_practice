@@ -1,15 +1,10 @@
 #!/usr/bin/env bash
-# Generate fixtures for a HackerRank SQL problem using pi-agent, then
-# verify them against the docker MySQL runner.
+# Author fixtures for a new HackerRank SQL problem, then verify them
+# against the docker MySQL runner.
 #
-# pi reads the statement (problem.md, including any linked table images)
-# and solution.sql, then authors:
-#   setup.sql     CREATE TABLE + INSERT statements with the statement's
-#                 sample data (or a small realistic dataset when the
-#                 statement carries none)
-#   expected.txt  the exact tab-separated output the solution produces
-#
-# The problem then runs for real: the docker MySQL container stands up,
+# Writes setup.sql (schema + sample data) and expected.txt from the
+# statement (problem.md, including any linked table images), then the
+# problem runs for real: the docker MySQL container stands up,
 # loads setup.sql, executes solution.sql, displays the output, and asserts
 # it matches expected.txt. On mismatch the diff is displayed -- reconcile
 # it (fix setup.sql or expected.txt) and re-run.

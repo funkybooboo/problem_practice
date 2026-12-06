@@ -82,7 +82,7 @@ to one section.
 mise run leetcode-test                                          # every suite, every language
 mise run leetcode-test easy                                     # only leetcode/easy/
 mise run leetcode-new medium "496. Next Greater Element I"      # scaffold a problem
-mise run leetcode-gen-tests leetcode/medium/49_group_anagrams    # pi-agent writes tests
+mise run leetcode-gen-tests leetcode/medium/49_group_anagrams    # generate the test suite
 ```
 
 What the runners do, per platform:

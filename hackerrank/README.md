@@ -29,7 +29,7 @@ Tooling in this directory:
   asserts the output against `expected.txt`. All 58 in under a minute.
 - `test_problem.sh` -- the same for a single problem (manages its own
   container when invoked standalone)
-- `gen_tests.sh` -- fixtures for a NEW problem: pi-agent authors
+- `gen_tests.sh` -- author fixtures for a new problem: writes
   `setup.sql` + `expected.txt` from the statement, then the runner
   verifies them against real MySQL. Refuses to clobber existing fixtures.
 - `mysql_container.sh` -- internal: container lifecycle for the above

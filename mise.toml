@@ -23,7 +23,7 @@ description = "Scaffold a new leetcode problem: leetcode-new <difficulty> \"<num
 run = "leetcode/new_problem.sh"
 
 [tasks.leetcode-gen-tests]
-description = "pi-agent generates tests for a leetcode problem: leetcode-gen-tests <problem_dir>"
+description = "Generate a test suite for a leetcode problem: leetcode-gen-tests <problem_dir>"
 run = "leetcode/gen_tests.sh"
 
 [tasks.neetcode-test]
@@ -31,7 +31,7 @@ description = "Run all neetcode test suites (optional path arg, neetcode/-relati
 run = "neetcode/run_tests.sh"
 
 [tasks.neetcode-gen-tests]
-description = "pi-agent generates tests for a neetcode problem: neetcode-gen-tests <problem_dir>"
+description = "Generate tests for a neetcode problem: neetcode-gen-tests <problem_dir>"
 run = "neetcode/gen_tests.sh"
 
 [tasks.exercism-test]
@@ -47,5 +47,5 @@ description = "Run all hackerrank sql solutions against the docker mysql runner 
 run = "hackerrank/run_tests.sh"
 
 [tasks.hackerrank-gen-tests]
-description = "pi-agent generates setup.sql + expected.txt for a hackerrank problem"
+description = "Generate setup.sql + expected.txt for a hackerrank problem"
 run = "hackerrank/gen_tests.sh"

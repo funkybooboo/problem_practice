@@ -1,9 +1,8 @@
 #!/usr/bin/env bash
-# Generate a comprehensive test suite for a leetcode problem using pi-agent.
+# Regenerate the test suite for a leetcode problem.
 #
-# pi reads the problem statement and the current solution, then rewrites
-# test.py with coverage of the problem.md.s examples, edge cases, boundaries,
-# and domain-specific cases.
+# Reads the problem statement and the current solution, then rewrites
+# test.py to cover the statement's examples, edge cases, and boundaries.
 #
 # Usage:
 #   mise run leetcode-gen-tests leetcode/medium/49_group_anagrams
@@ -37,7 +36,7 @@ for f in "$STATEMENT" "$SOLUTION"; do
     fi
 done
 
-PROMPT="Read problem.md and solution.py. Edit test.py (create it if missing) to replace it with comprehensive unittest tests covering: examples from problem.md, edge cases (empty/single/min/max values), boundaries, and domain-specific cases. Use descriptive test names and add comments for complex cases. Keep unittest structure (a TestSolution class, setUp if needed). Do not modify solution.py."
+PROMPT="Read problem.md and solution.py. Edit test.py (create it if missing) to replace it with a full unittest suite covering: examples from problem.md, edge cases (empty/single/min/max values), boundaries, and domain-specific cases. Use descriptive test names and add comments for complex cases. Keep unittest structure (a TestSolution class, setUp if needed). Do not modify solution.py."
 
 cd "$PROBLEM_DIR"
 pi -p -- "$PROMPT" @problem.md @solution.py

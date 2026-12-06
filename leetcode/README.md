@@ -22,7 +22,7 @@ README): [`easy/`](easy/README.md) (85), [`medium/`](medium/README.md) (126),
 Tooling lives here, next to the problems it serves:
 
 - `new_problem.sh` -- scaffold a new problem directory
-- `gen_tests.sh` -- pi-agent generates a comprehensive unittest suite
+- `gen_tests.sh` -- regenerate the unittest suite from the statement and solution
 - `run_tests.sh` -- run every leetcode test suite, every language
   (python, c, cpp, rust, go, csharp)
 

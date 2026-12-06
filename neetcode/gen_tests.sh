@@ -1,9 +1,9 @@
 #!/usr/bin/env bash
-# Generate a comprehensive test suite for a neetcode problem using pi-agent.
+# Regenerate the test suite for a neetcode problem.
 #
-# pi reads the statement (problem.md) and every solutionN.py in the
-# directory, then writes test.py covering the examples, edge cases, and --
-# when there are multiple solution attempts -- exercises all of them.
+# Reads the statement and every solutionN.py in the directory, then
+# writes test.py covering the examples, edge cases, and -- when there
+# are multiple solution attempts -- exercises all of them.
 #
 # Usage:
 #   mise run neetcode-gen-tests neetcode/easy/two_sum
@@ -43,7 +43,7 @@ for s in "${solutions[@]}"; do
     attach+=( "@${s##*/}" )
 done
 
-PROMPT="Read problem.md and every attached solution file. Write test.py (replace if present) with comprehensive unittest tests covering the examples from problem.md, edge cases (empty/single/min/max), boundaries, and domain-specific cases. If multiple solution files are attached (solution1.py, solution2.py, ...), test them all in one unittest class using subTest. Use descriptive test names and add comments for complex cases. If the problem allows answers in any order, compare canonically (sorted) rather than exactly. Do not modify the solution files."
+PROMPT="Read problem.md and every attached solution file. Write test.py (replace if present) with a full unittest suite covering the examples from problem.md, edge cases (empty/single/min/max), boundaries, and domain-specific cases. If multiple solution files are attached (solution1.py, solution2.py, ...), test them all in one unittest class using subTest. Use descriptive test names and add comments for complex cases. If the problem allows answers in any order, compare canonically (sorted) rather than exactly. Do not modify the solution files."
 
 cd "$PROBLEM_DIR"
 pi -p -- "$PROMPT" @problem.md "${attach[@]}"
