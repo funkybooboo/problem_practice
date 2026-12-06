@@ -25,7 +25,10 @@ fi
 SCOPE="$(cd "$SCOPE" && pwd)"
 
 # One container for the whole run; teardown only if this script started it.
-started="$PLATFORM_DIR/mysql_container.sh up"
+if ! started="$("$PLATFORM_DIR/mysql_container.sh" up)"; then
+    echo "Error: mysql container failed to come up" >&2
+    exit 1
+fi
 trap '[ -n "$started" ] && "$PLATFORM_DIR/mysql_container.sh" down' EXIT
 
 count=0
@@ -41,7 +44,7 @@ while IFS= read -r -d '' f; do
         continue
     fi
     count=$((count + 1))
-    out="$("$PLATFORM_DIR/test_problem.sh" "$dir" 2>&1)"
+    out="$(HACKERRANK_SKIP_UP=1 "$PLATFORM_DIR/test_problem.sh" "$dir" 2>&1)"
     if [ $? -eq 0 ]; then
         :
     else

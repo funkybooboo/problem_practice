@@ -1,13 +1,15 @@
 #!/usr/bin/env bash
 # Assert one HackerRank SQL problem against the docker MySQL runner.
 #
-# Stands up (or reuses) the throwaway MySQL container, loads the problem's
-# setup.sql into a fresh scratch database, runs solution.sql, displays the
-# output, and asserts it matches expected.txt (tab-separated, one row per
-# line, no column headers -- mysql --batch --raw --skip-column-names).
+# Stands up (or reuses) the throwaway MySQL container, then runs ONE mysql
+# invocation that drops/creates the scratch database, loads setup.sql, and
+# executes solution.sql -- capturing its output. Display the output and
+# assert it matches expected.txt (tab-separated, one row per line, no
+# column headers -- mysql --batch --raw --skip-column-names).
 #
 # The scratch database is named after the problem and dropped at the START
-# of each run, so no cleanup pass is needed afterwards.
+# of each run, so no cleanup pass is needed afterwards. mysql exits on the
+# first error, so a broken setup.sql never reaches the solution.
 #
 # Usage:
 #   hackerrank/test_problem.sh <problem_dir>
@@ -39,26 +41,24 @@ for f in setup.sql solution.sql expected.txt; do
     fi
 done
 
-started="$("$HERE/mysql_container.sh" up)"
+# run_tests.sh upps the container once and sets this to skip the per-problem
+# probe (each docker exec costs seconds under podman)
+started=""
+if [ "${HACKERRANK_SKIP_UP:-0}" != "1" ]; then
+    started="$("$HERE/mysql_container.sh" up)"
+fi
 trap '[ -n "$started" ] && "$HERE/mysql_container.sh" down' EXIT
 
 DB="t_$(basename "$PROBLEM_DIR" | tr -c 'a-zA-Z0-9' '_')"
 
-# One exec for the whole setup: drop, create, and seed. The scratch
-# database name is per-problem, so the DROP doubles as cleanup of the
-# previous run -- nothing to tear down afterwards.
-if ! { echo "DROP DATABASE IF EXISTS $DB; CREATE DATABASE $DB; USE $DB;"
-       cat "$PROBLEM_DIR/setup.sql"; } \
-       | "$HERE/mysql_container.sh" exec >/dev/null 2>&1; then
-    echo "FAIL (setup): ${PROBLEM_DIR##*/} -- setup.sql errored" >&2
-    { echo "DROP DATABASE IF EXISTS $DB; CREATE DATABASE $DB; USE $DB;"
-      cat "$PROBLEM_DIR/setup.sql"; } \
-      | "$HERE/mysql_container.sh" exec 2>&1 | tail -n 5 | sed 's/^/    /' >&2
-    exit 1
-fi
+actual="$(
+    {
+        echo "DROP DATABASE IF EXISTS $DB; CREATE DATABASE $DB; USE $DB;"
+        cat "$PROBLEM_DIR/setup.sql"
+        cat "$PROBLEM_DIR/solution.sql"
+    } | "$HERE/mysql_container.sh" exec --batch --raw --skip-column-names 2>&1
+)"
 
-actual="$("$HERE/mysql_container.sh" exec "$DB" --batch --raw --skip-column-names \
-    < "$PROBLEM_DIR/solution.sql" 2>&1)"
 expected="$(cat "$PROBLEM_DIR/expected.txt")"
 
 # A first line of "# unordered" (for solutions with no ORDER BY, whose
