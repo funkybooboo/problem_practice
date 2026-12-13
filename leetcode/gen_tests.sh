@@ -1,10 +1,11 @@
 #!/usr/bin/env bash
 # Regenerate the test suite for a leetcode problem.
 #
-# An AI coding assistant (pi) reads the problem statement and the current
-# solution, then rewrites test.py covering the statement's examples, edge
-# cases, and boundaries. Review the generated suite and run it before
-# keeping it.
+# An AI coding assistant (opencode, DeepSeek V4.1 Flash Free by
+# default; override with GEN_MODEL=opencode/<model-id>) reads the problem
+# statement and the current solution, then rewrites test.py covering the
+# statement's examples, edge cases, and boundaries. Review the generated
+# suite and run it before keeping it.
 #
 # Usage:
 #   mise run leetcode-gen-tests leetcode/medium/49_group_anagrams
@@ -40,5 +41,10 @@ done
 
 PROMPT="Read problem.md and solution.py. Edit test.py (create it if missing) to replace it with a full unittest suite covering: examples from problem.md, edge cases (empty/single/min/max values), boundaries, and domain-specific cases. Use descriptive test names and add comments for complex cases. Keep unittest structure (a TestSolution class, setUp if needed). Do not modify solution.py."
 
+MODEL="${GEN_MODEL:-opencode/deepseek-v4.1-flash-free}"
+
 cd "$PROBLEM_DIR"
-pi -p -- "$PROMPT" @problem.md @solution.py
+opencode run --auto --archived \
+    --model "$MODEL" \
+    --file problem.md --file solution.py \
+    "$PROMPT"

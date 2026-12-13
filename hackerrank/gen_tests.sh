@@ -2,9 +2,11 @@
 # Author fixtures for a new HackerRank SQL problem, then verify them
 # against the docker MySQL runner.
 #
-# An AI coding assistant (pi) reads the statement (problem.md, including
-# any linked table images) and solution.sql, then writes setup.sql
-# (schema + sample data) and expected.txt. The problem then runs for
+# An AI coding assistant (opencode, DeepSeek V4.1 Flash Free by
+# default; override with GEN_MODEL=opencode/<model-id>) reads the
+# statement (problem.md, including any linked table images) and
+# solution.sql, then writes setup.sql (schema + sample data) and
+# expected.txt. The problem then runs for
 # real: the docker MySQL container stands up,
 # loads setup.sql, executes solution.sql, displays the output, and asserts
 # it matches expected.txt. On mismatch the diff is displayed -- reconcile
@@ -55,8 +57,13 @@ PROMPT="Read problem.md (the problem statement; any linked table-*.png images co
 
 Write both files into the current directory. ASCII only."
 
+MODEL="${GEN_MODEL:-opencode/deepseek-v4.1-flash-free}"
+
 cd "$PROBLEM_DIR"
-pi -p -- "$PROMPT" @problem.md @solution.sql
+opencode run --auto --archived \
+    --model "$MODEL" \
+    --file problem.md --file solution.sql \
+    "$PROMPT"
 
 echo "Fixtures written; verifying against the docker MySQL runner..."
 exec "$HERE/test_problem.sh" "$PROBLEM_DIR"

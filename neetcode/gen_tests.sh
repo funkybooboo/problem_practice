@@ -1,10 +1,12 @@
 #!/usr/bin/env bash
 # Regenerate the test suite for a neetcode problem.
 #
-# An AI coding assistant (pi) reads the statement and every solutionN.py
-# in the directory, then writes test.py covering the examples, edge
-# cases, and -- when there are multiple solution attempts -- exercising
-# all of them. Review the generated suite and run it before keeping it.
+# An AI coding assistant (opencode, DeepSeek V4.1 Flash Free by
+# default; override with GEN_MODEL=opencode/<model-id>) reads the
+# statement and every solutionN.py in the directory, then writes test.py
+# covering the examples, edge cases, and -- when there are multiple
+# solution attempts -- exercising all of them. Review the generated suite
+# and run it before keeping it.
 #
 # Usage:
 #   mise run neetcode-gen-tests neetcode/easy/two_sum
@@ -41,10 +43,15 @@ solutions=( "$PROBLEM_DIR"/solution*.py )
 
 attach=()
 for s in "${solutions[@]}"; do
-    attach+=( "@${s##*/}" )
+    attach+=( --file "${s##*/}" )
 done
 
 PROMPT="Read problem.md and every attached solution file. Write test.py (replace if present) with a full unittest suite covering the examples from problem.md, edge cases (empty/single/min/max), boundaries, and domain-specific cases. If multiple solution files are attached (solution1.py, solution2.py, ...), test them all in one unittest class using subTest. Use descriptive test names and add comments for complex cases. If the problem allows answers in any order, compare canonically (sorted) rather than exactly. Do not modify the solution files."
 
+MODEL="${GEN_MODEL:-opencode/deepseek-v4.1-flash-free}"
+
 cd "$PROBLEM_DIR"
-pi -p -- "$PROMPT" @problem.md "${attach[@]}"
+opencode run --auto --archived \
+    --model "$MODEL" \
+    --file problem.md "${attach[@]}" \
+    "$PROMPT"
